@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="한국은행이 세계 최초로 자체 AI 'BOKI'를 구축했습니다. KB국민, 신한, 하나, 카카오뱅크까지 2026년 국내 은행 AI 도입 사례를 비교 정리합니다. 은행별 AI 전략과 우리 생활의 변화까지.">
+  <title>한국은행 AI 'BOKI' 도입부터 시중은행까지, 2026 은행 AI 도입 사례 총정리</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Reset ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      color: #222;
+      background: #f2f3f5;
+      line-height: 1.9;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== Wrapper ===== */
+    .blog-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fff;
+      box-shadow: 0 0 30px rgba(0,0,0,0.06);
+      min-height: 100vh;
+    }
+
+    .blog-content {
+      padding: 0 40px 80px;
+    }
+
+    @media (max-width: 768px) {
+      .blog-content { padding: 0 24px 60px; }
+    }
+    @media (max-width: 480px) {
+      .blog-content { padding: 0 16px 48px; }
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0a1628 0%, #122448 30%, #1a4a8a 60%, #2563eb 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 32px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(96,165,250,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(167,139,250,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #93c5fd;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 7px 18px;
+      border-radius: 24px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.35;
+      max-width: 620px;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.25);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.92rem;
+      font-weight: 400;
+      margin-top: 16px;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    .hero-bottom-line {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #f97316);
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 36px 24px; }
+      .hero h1 { font-size: 1.55rem; }
+      .hero-sub { font-size: 0.82rem; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.3rem; }
+    }
+
+    /* ===== TOC ===== */
+    .toc {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #2563eb;
+      border-radius: 0 12px 12px 0;
+      padding: 28px 32px;
+      margin: 36px 0;
+    }
+
+    .toc-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #2563eb;
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toc-label svg { flex-shrink: 0; }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+      padding: 0;
+    }
+
+    .toc li {
+      counter-increment: toc;
+      margin-bottom: 6px;
+    }
+
+    .toc li a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #475569;
+      padding: 4px 0;
+      border-radius: 4px;
+      transition: color 0.15s, padding-left 0.15s;
+    }
+
+    .toc li a::before {
+      content: counter(toc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      background: #e2e8f0;
+      color: #64748b;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 6px;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .toc li a:hover {
+      color: #2563eb;
+      padding-left: 4px;
+    }
+
+    .toc li a:hover::before {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    /* ===== H2 ===== */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 56px 0 22px;
+      padding-bottom: 14px;
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, #2563eb, #8b5cf6) 1;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      scroll-margin-top: 24px;
+    }
+
+    @media (max-width: 480px) {
+      .section-title { font-size: 1.25rem; margin: 44px 0 18px; }
+    }
+
+    /* ===== H3 ===== */
+    .sub-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 40px 0 16px;
+      padding-left: 16px;
+      border-left: 4px solid #2563eb;
+      line-height: 1.45;
+      scroll-margin-top: 24px;
+    }
+
+    @media (max-width: 480px) {
+      .sub-title { font-size: 1.02rem; }
+    }
+
+    /* ===== Paragraph ===== */
+    .blog-content p {
+      font-size: 1.0625rem;
+      color: #334155;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .blog-content strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* ===== Divider ===== */
+    .divider {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+      margin: 48px 0;
+    }
+
+    /* ===== Image Placeholder ===== */
+    .img-placeholder {
+      width: 100%;
+      background: linear-gradient(135deg, #f0f4f8 0%, #e8edf4 100%);
+      border: 2px dashed #c7d2e0;
+      border-radius: 14px;
+      padding: 44px 28px;
+      text-align: center;
+      margin: 28px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .img-placeholder::before {
+      content: '';
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 8px; height: 8px;
+      background: #94a3b8;
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    .img-placeholder .ph-icon {
+      display: block;
+      margin: 0 auto 12px;
+      width: 48px;
+      height: 48px;
+      opacity: 0.4;
+    }
+
+    .img-placeholder .ph-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .img-placeholder .ph-desc {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    /* ===== Table ===== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 24px 0;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 560px;
+    }
+
+    .styled-table thead tr {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      color: #fff;
+    }
+
+    .styled-table th {
+      padding: 14px 16px;
+      font-weight: 600;
+      text-align: left;
+      white-space: nowrap;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+    }
+
+    .styled-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+      vertical-align: top;
+      transition: background 0.12s;
+    }
+
+    .styled-table tbody tr:nth-child(even) { background: #fafbfc; }
+    .styled-table tbody tr:hover { background: #eff6ff; }
+    .styled-table td strong { color: #1e293b; }
+
+    /* ===== Stats ===== */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    @media (max-width: 560px) {
+      .stat-grid { grid-template-columns: 1fr; }
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 6px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* ===== Numbered Change Items ===== */
+    .change-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      padding: 20px;
+      background: #fafbfc;
+      border-radius: 12px;
+      border: 1px solid #f1f5f9;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .change-item:hover {
+      border-color: #dbeafe;
+      box-shadow: 0 2px 12px rgba(37,99,235,0.06);
+    }
+
+    .change-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .change-body .change-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .change-body .change-desc {
+      font-size: 0.92rem;
+      color: #475569;
+      line-height: 1.75;
+    }
+
+    /* ===== CTA ===== */
+    .cta-mid {
+      background: linear-gradient(135deg, #eff6ff 0%, #e8f0fe 100%);
+      border-left: 4px solid #2563eb;
+      border-radius: 0 12px 12px 0;
+      padding: 22px 28px;
+      margin: 32px 0;
+    }
+
+    .cta-mid p {
+      font-size: 0.95rem;
+      color: #1e40af;
+      font-weight: 600;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    .cta-end {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+      border: 2px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 36px 32px;
+      margin: 36px 0;
+      text-align: center;
+    }
+
+    .cta-end .cta-main {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #166534;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .cta-end .cta-sub {
+      font-size: 0.92rem;
+      color: #15803d;
+      font-weight: 500;
+      margin-bottom: 0;
+    }
+
+    .cta-end .cta-btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 32px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+
+    .cta-end .cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(22,163,74,0.3);
+    }
+
+    /* ===== Summary Cards ===== */
+    .summary-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 28px 0;
+    }
+
+    .s-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+
+    .s-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .s-card-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s-card-text {
+      font-size: 0.92rem;
+      color: #334155;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* ===== Next Post ===== */
+    .next-post {
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 22px 28px;
+      margin: 28px 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: border-color 0.15s;
+    }
+
+    .next-post:hover { border-color: #93c5fd; }
+
+    .next-post-arrow {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: #2563eb;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .next-post-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .next-post-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+
+    .faq-item:hover { border-color: #93c5fd; }
+
+    .faq-q {
+      width: 100%;
+      background: #fafbfc;
+      border: none;
+      padding: 18px 22px;
+      text-align: left;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.12s;
+      line-height: 1.5;
+    }
+
+    .faq-q:hover { background: #eff6ff; }
+
+    .faq-q .q-badge {
+      flex-shrink: 0;
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .faq-q .q-icon {
+      margin-left: auto;
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s, background 0.15s;
+    }
+
+    .faq-item.open .faq-q .q-icon {
+      transform: rotate(180deg);
+      background: #dbeafe;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 600px;
+      padding: 0 22px 22px;
+    }
+
+    .faq-a p {
+      font-size: 0.92rem;
+      color: #475569;
+      line-height: 1.85;
+      margin-bottom: 0;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 16px;
+    }
+
+    /* ===== Tags ===== */
+    .tags {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .tags-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 20px;
+      margin: 0 5px 8px 0;
+      transition: background 0.12s, color 0.12s, transform 0.12s;
+      cursor: default;
+    }
+
+    .tag:hover {
+      background: #dbeafe;
+      color: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    /* ===== Back to Top ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.25s, visibility 0.25s, transform 0.25s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.25);
+      z-index: 100;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      box-shadow: 0 6px 24px rgba(37,99,235,0.4);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 480px) {
+      .back-to-top { bottom: 20px; right: 20px; width: 42px; height: 42px; border-radius: 12px; }
+    }
+
+    /* ===== Scroll Animation ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Meta Footer ===== */
+    .meta-footer {
+      margin-top: 40px;
+      padding: 24px 0;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* ===== Print ===== */
+    @media print {
+      .back-to-top { display: none; }
+      .blog-wrapper { box-shadow: none; }
+      .hero { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blog-wrapper">
+
+  <!-- ===== HERO THUMBNAIL ===== -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-badge">2026 BANKING AI REPORT</span>
+      <h1>한국은행 AI 'BOKI' 도입부터<br>시중은행까지, 은행 AI 도입 사례 총정리</h1>
+      <p class="hero-sub">세계 최초 중앙은행 자체 AI부터 카카오뱅크 100만 이용자 돌파까지</p>
+    </div>
+    <div class="hero-bottom-line"></div>
+  </header>
+
+  <div class="blog-content">
+
+    <!-- ===== TOC ===== -->
+    <nav class="toc fade-in">
+      <div class="toc-label">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="#2563eb"/><rect x="9" y="2" width="5" height="5" rx="1" fill="#2563eb" opacity=".5"/><rect x="2" y="9" width="5" height="5" rx="1" fill="#2563eb" opacity=".5"/><rect x="9" y="9" width="5" height="5" rx="1" fill="#2563eb" opacity=".3"/></svg>
+        이 글에서 다루는 내용
+      </div>
+      <ol>
+        <li><a href="#sec-intro">은행에서 AI를 쓴다고? -- 달라진 금융의 풍경</a></li>
+        <li><a href="#sec-boki">한국은행 AI 'BOKI' -- 세계 최초 중앙은행 자체 AI의 탄생</a></li>
+        <li><a href="#sec-banks">시중은행의 AI 전쟁 -- 은행별 도입 사례 한눈에 보기</a></li>
+        <li><a href="#sec-inet">인터넷전문은행의 AI -- 태생부터 다른 디지털 DNA</a></li>
+        <li><a href="#sec-life">은행 AI, 우리 생활은 어떻게 달라질까?</a></li>
+        <li><a href="#sec-future">금융 AI의 미래 -- 숫자로 보는 전망</a></li>
+        <li><a href="#sec-end">은행의 미래는 이미 시작되었다</a></li>
+        <li><a href="#sec-faq">자주 묻는 질문 (FAQ)</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===== 1. 도입부 ===== -->
+    <h2 class="section-title fade-in" id="sec-intro">은행에서 AI를 쓴다고? -- 달라진 금융의 풍경</h2>
+
+    <p class="fade-in">2019년 3,000억 원이었던 국내 금융 AI 시장이 2026년 <strong>3조 2,000억 원</strong>을 돌파할 전망입니다. 불과 7년 만에 10배 이상 성장한 셈입니다.</p>
+
+    <p class="fade-in">여러분이 자주 이용하는 은행 앱, 혹시 최근에 뭔가 달라진 점을 느끼셨나요?</p>
+
+    <p class="fade-in">대화형 AI로 계좌 이체를 하고, AI가 추천해 주는 금융상품을 살펴보고, 사람 없는 무인 은행 점포에서 업무를 보는 시대가 이미 시작되었습니다. 단순한 디지털 전환(DX)을 넘어, <strong>AI가 업무 전반에 깊숙이 스며드는 AX(AI Transformation)의 시대</strong>로 접어든 것입니다.</p>
+
+    <p class="fade-in">이 글에서는 세계 최초로 중앙은행 자체 AI를 구축한 <strong>한국은행 'BOKI'</strong>의 탄생 배경과 기능을 먼저 살펴봅니다. 이어서 KB국민은행부터 카카오뱅크까지 국내 주요 은행들의 AI 도입 현황을 비교 정리하고, 은행 인공지능이 우리 생활을 어떻게 바꾸고 있는지 함께 알아보겠습니다.</p>
+
+    <hr class="divider">
+
+    <!-- ===== 2. BOKI ===== -->
+    <h2 class="section-title fade-in" id="sec-boki">한국은행 AI 'BOKI' -- 세계 최초 중앙은행 자체 AI의 탄생</h2>
+
+    <h3 class="sub-title fade-in">BOKI는 무엇인가? (개념과 배경)</h3>
+
+    <p class="fade-in"><strong>BOKI(보키)</strong>는 'Bank Of Korea Intelligence'의 약자로, 한국은행이 자체 구축한 생성형 AI 플랫폼입니다. 2024년 개발에 착수하여 약 1년 반의 준비 기간을 거쳐 <strong>2026년 1월 21일 정식 운영을 시작</strong>했습니다.</p>
+
+    <p class="fade-in">BOKI는 네이버의 <strong>하이퍼클로바X</strong>를 기반으로 만들어졌으며, 한국은행이 1950년 설립 이래 76년간 축적해 온 방대한 경제 데이터와 결합했습니다. 약 <strong>140만 건</strong>의 내부 문서를 AI가 이해할 수 있는 형태로 표준화하는 작업도 함께 이루어졌습니다.</p>
+
+    <p class="fade-in">전 세계 중앙은행 중 자체 AI 플랫폼을 구축한 것은 한국은행이 <strong>최초</strong>입니다. 글로벌 중앙은행들이 외부 AI 서비스를 부분적으로 활용하는 것과 달리, 한국은행은 독자적인 AI 생태계를 완성했다는 점에서 큰 의의가 있습니다.</p>
+
+    <h3 class="sub-title fade-in">왜 자체 AI를 만들었나? -- 폐쇄망과 보안의 비밀</h3>
+
+    <p class="fade-in">"그냥 ChatGPT를 쓰면 안 되나?"라는 궁금증이 생길 수 있습니다. 하지만 중앙은행이 다루는 데이터는 <strong>국가 경제의 핵심 정보</strong>입니다. 금리 결정 자료, 통화 정책 보고서, 금융 시스템 분석 데이터가 외부로 유출된다면 국가 경제에 심각한 영향을 미칠 수 있습니다.</p>
+
+    <p class="fade-in">그래서 한국은행은 외부 클라우드 기반 AI 대신, <strong>완전 폐쇄망(온프레미스)</strong>에 AI를 구축하는 방식을 선택했습니다. 이를 '<strong>소버린 AI(Sovereign AI)</strong>'라고 합니다. 외부 네트워크와 완전히 분리된 한국은행 내부 서버에서만 작동하기 때문에 데이터 유출 위험이 원천적으로 차단됩니다.</p>
+
+    <h3 class="sub-title fade-in">BOKI의 5대 핵심 기능</h3>
+
+    <p class="fade-in">BOKI는 단순한 챗봇이 아닙니다. 용도에 맞게 세분화된 <strong>5가지 핵심 기능</strong>을 갖추고 있습니다.</p>
+
+    <div class="table-wrap fade-in">
+      <table class="styled-table">
+        <thead><tr><th>기능</th><th>이름</th><th>역할</th></tr></thead>
+        <tbody>
+          <tr><td><strong>보키.ra</strong></td><td>Research Assistant</td><td>한국은행의 조사연구 자료를 기반으로 질문에 대한 답변 제공</td></tr>
+          <tr><td><strong>보키.ca</strong></td><td>Compliance Assistant</td><td>내부 규정과 지침을 검색하고 맞춤형 답변 제공</td></tr>
+          <tr><td><strong>보키.da</strong></td><td>Document Assistant</td><td>업로드한 문서의 요약, 비교, 분석, 질의응답 처리</td></tr>
+          <tr><td><strong>보키.tr</strong></td><td>Translation</td><td>한국은행 공표 자료의 다국어 번역 지원</td></tr>
+          <tr><td><strong>바이다스.ai</strong></td><td>BIDAS.AI</td><td>종합 데이터 플랫폼 BIDAS와 연결하여 자연어 기반 데이터 검색 및 분석</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="fade-in">이 기능들을 통해 한국은행 직원들은 보고서 작성, 데이터 분석, 규정 검토 등의 업무를 AI의 도움으로 수행할 수 있게 되었습니다.</p>
+
+    <p class="fade-in">한국은행은 2026년 신입행원 대상 <strong>AI 교육을 33시간</strong> 편성할 정도로 AI 활용 역량 강화에도 힘쓰고 있습니다. 단순히 시스템을 도입하는 것을 넘어, 조직 전체가 AI와 함께 일하는 문화를 만들어가고 있는 것입니다.</p>
+
+    <!-- 이미지: BOKI 시스템 구조도 -->
+    <div class="img-placeholder fade-in">
+      <svg class="ph-icon" viewBox="0 0 48 48" fill="none"><rect x="4" y="8" width="40" height="32" rx="4" stroke="#94a3b8" stroke-width="2"/><path d="M4 16h40M16 16v24M32 16v24" stroke="#94a3b8" stroke-width="1.5" opacity=".5"/><circle cx="24" cy="12" r="2" fill="#94a3b8" opacity=".5"/></svg>
+      <div class="ph-title">BOKI 시스템 구조도</div>
+      <div class="ph-desc">내부 폐쇄망 &rarr; 하이퍼클로바X 엔진 &rarr; 5대 기능(ra, ca, da, tr, BIDAS.AI) &rarr; 데이터 흐름<br>실제 게시 시 개념 다이어그램 이미지로 교체</div>
+    </div>
+
+    <h3 class="sub-title fade-in">앞으로의 계획 -- BOKI는 어디까지 진화할까?</h3>
+
+    <p class="fade-in">현재 BOKI가 학습한 자료는 전체의 약 <strong>3%</strong>(1만 페이지)에 불과합니다. 나머지 36만 페이지의 디지털 전환이 진행 중이며, 학습 범위가 넓어질수록 BOKI의 성능은 더욱 강력해질 것입니다.</p>
+
+    <p class="fade-in">앞으로 한국은행은 경제통계시스템(ECOS)에 AI 챗봇을 연계하여 <strong>일반 국민도 경제 데이터를 쉽게 검색</strong>할 수 있는 서비스를 제공할 계획입니다. 또한 네이버와 함께 '경제 시계열 예측 AI'를 공동 개발하는 프로젝트도 추진하고 있습니다.</p>
+
+    <div class="cta-mid fade-in">
+      <p>중앙은행이 자체 AI를 만든 것, 어떻게 생각하시나요? 댓글로 의견을 나눠주세요!</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== 3. 시중은행 ===== -->
+    <h2 class="section-title fade-in" id="sec-banks">시중은행의 AI 전쟁 -- 은행별 도입 사례 한눈에 보기</h2>
+
+    <!-- 이미지: 은행별 비교 인포그래픽 -->
+    <div class="img-placeholder fade-in">
+      <svg class="ph-icon" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="6" stroke="#94a3b8" stroke-width="2"/><rect x="12" y="14" width="10" height="6" rx="2" fill="#94a3b8" opacity=".3"/><rect x="26" y="14" width="10" height="6" rx="2" fill="#94a3b8" opacity=".3"/><rect x="12" y="24" width="10" height="6" rx="2" fill="#94a3b8" opacity=".3"/><rect x="26" y="24" width="10" height="6" rx="2" fill="#94a3b8" opacity=".3"/><rect x="12" y="34" width="24" height="4" rx="1" fill="#94a3b8" opacity=".2"/></svg>
+      <div class="ph-title">은행별 AI 도입 현황 비교 인포그래픽</div>
+      <div class="ph-desc">은행 로고 포함 | 서비스명, 핵심 기능, 도입 시기 비교<br>실제 게시 시 인포그래픽 이미지로 교체</div>
+    </div>
+
+    <p class="fade-in">한국은행만 AI를 도입한 것이 아닙니다. KB국민은행, 신한은행, 하나은행, 우리은행, NH농협은행까지 -- 주요 시중은행들이 저마다의 전략으로 AI 전환에 속도를 내고 있습니다.</p>
+
+    <h3 class="sub-title fade-in">KB국민은행 -- 그룹 전체를 아우르는 AI 플랫폼</h3>
+
+    <p class="fade-in">KB국민은행은 <strong>'규모의 AI'</strong>를 추구합니다. 2025년 5월 정식 오픈한 <strong>KB GenAI 포털</strong>은 KB금융그룹 8개 계열사가 함께 사용하는 통합 생성형 AI 플랫폼입니다. '에이전틱(Agentic) AI' 기술을 기반으로, AI가 단순 응답을 넘어 <strong>스스로 판단하고 업무를 수행</strong>하는 수준을 목표로 합니다.</p>
+
+    <p class="fade-in">특히 주목할 점은 향후 3년간 39개 업무 영역에 <strong>250여 개의 AI 에이전트</strong>를 순차 도입하겠다는 계획입니다. 이미 AI 금융비서 '리브 넥스트'로 고객 맞춤형 자산관리를 제공하고 있으며, <strong>금융권 최초로 AI 에이전트용 데이터 플랫폼</strong>을 구축하여 AI 서비스 확장의 기반을 다지고 있습니다.</p>
+
+    <p class="fade-in">금융 특화 번역 AI인 'KB AI Translator'도 눈여겨볼 만합니다. 한국어, 영어, 인도네시아어, 크메르어 등 4개 언어 다방향 번역을 지원하여 글로벌 업무 효율을 높이고 있습니다.</p>
+
+    <h3 class="sub-title fade-in">신한은행 -- AI 무인점포의 시대를 열다</h3>
+
+    <p class="fade-in">신한은행은 <strong>'보여주는 AI'</strong>에 강점이 있습니다. 2024년 11월, 서소문에 <strong>국내 금융권 최초 AI 무인 영업점 'AI 브랜치'</strong>를 개점했습니다. AI 행원이 예적금 신규, 증명서 발급, 환전 서비스까지 처리하며 휴일과 야간에도 이용할 수 있습니다.</p>
+
+    <p class="fade-in">업무 혁신 측면에서도 성과가 두드러집니다. 2025년 12월에는 <strong>국내 최초로 국제무역금융 심사에 생성형 AI를 적용</strong>한 '수출환어음 매입 AI 심사 서비스'를 출시했습니다. OpenAI의 GPT 모델을 활용해 서류 검토를 자동화하고, 심사 시간을 대폭 단축했습니다.</p>
+
+    <p class="fade-in">신한은행은 이러한 AI 전환을 위해 <strong>150억 원 이상</strong>의 인프라 투자를 추진하고 있습니다.</p>
+
+    <h3 class="sub-title fade-in">하나은행 -- 2026년 전사 AI 정착을 향해</h3>
+
+    <p class="fade-in">하나은행의 목표는 명확합니다. <strong>"2026년까지 생성형 AI를 전 계열사에 정착시키겠다"</strong>는 것입니다. 이를 위해 금융권 유일의 <strong>AI 싱크탱크인 '하나금융융합기술원'</strong>을 운영하며 AI 전략을 수립하고 있습니다.</p>
+
+    <p class="fade-in">실질적인 성과도 나오고 있습니다. <strong>생성형 AI 기반 기업 여신 심사 시스템</strong>을 도입하여 업무량을 <strong>30% 줄이는</strong> 효과를 달성했습니다. AI 기반 디지털 자산관리 플랫폼 <strong>'아이웰스(iWealth)'</strong>로 PB 수준의 초개인화 서비스를 제공하고, <strong>국내 최초 AI 연금투자 인출 솔루션</strong>으로 은퇴 후 현금흐름 관리까지 지원합니다.</p>
+
+    <h3 class="sub-title fade-in">우리은행 -- AI로 고객과 공공을 잇다</h3>
+
+    <p class="fade-in">우리은행은 고객 접점과 공공 영역 양쪽에 AI를 폭넓게 적용하고 있습니다. WON뱅킹 앱에 탑재된 <strong>AI 뱅커</strong>는 자연어 대화를 통해 예적금 상품 상담과 가입을 지원합니다. Gen-AI 플랫폼 구축에 <strong>117억 원</strong>을 투자하여 AI 청약상담원, 로보어드바이저 등 다양한 서비스를 운영 중입니다.</p>
+
+    <p class="fade-in">보안 분야도 빼놓을 수 없습니다. 2025년 12월 출시한 <strong>'AI 스미싱 문자 안심 서비스'</strong>는 AI가 스미싱을 실시간 탐지하여 고객의 금융 사기 피해를 예방합니다. 또한 2025년 11월에는 <strong>Microsoft 365 코파일럿</strong>을 도입하여 직원들의 업무 효율도 끌어올렸습니다.</p>
+
+    <h3 class="sub-title fade-in">NH농협은행 -- AX 대전환의 선봉장</h3>
+
+    <p class="fade-in">NH농협은행은 <strong>조직 차원의 대전환</strong>을 선언했습니다. 2026년 1월, AI전략, 데이터 분석, RPA를 통합한 <strong>'AI데이터부문'을 신설</strong>하여 AI 대전환의 컨트롤타워로 삼았습니다.</p>
+
+    <p class="fade-in">기술적으로도 차별화됩니다. 2024년 6월 도입한 AI 금융상품 추천 서비스에는 <strong>설명 가능 AI(XAI)</strong> 기술을 적용하여 "왜 이 상품을 추천하는지" 이유를 실시간으로 설명합니다. 2025년에는 <strong>은행권 최초로 생성형 AI와 결합한 추천 서비스</strong>를 일선 영업점에 적용하기도 했습니다.</p>
+
+    <h3 class="sub-title fade-in">은행별 AI 전략 비교표</h3>
+
+    <div class="table-wrap fade-in">
+      <table class="styled-table">
+        <thead><tr><th>은행</th><th>핵심 전략</th><th>대표 서비스</th><th>특징 키워드</th></tr></thead>
+        <tbody>
+          <tr><td><strong>한국은행</strong></td><td>소버린 AI 자체 구축</td><td>BOKI (5대 기능)</td><td>세계 최초, 폐쇄망, 하이퍼클로바X</td></tr>
+          <tr><td><strong>KB국민은행</strong></td><td>그룹 통합 GenAI 플랫폼</td><td>KB GenAI 포털, 250개 AI 에이전트</td><td>에이전틱 AI, 8개 계열사 통합</td></tr>
+          <tr><td><strong>신한은행</strong></td><td>AI 무인점포 + 업무 AI</td><td>AI 브랜치, 수출환어음 AI 심사</td><td>국내 최초 무인점포, 150억 투자</td></tr>
+          <tr><td><strong>하나은행</strong></td><td>2026 전사 AI 정착</td><td>아이웰스, AI 여신심사</td><td>AI 싱크탱크 운영, 업무량 30% 감소</td></tr>
+          <tr><td><strong>우리은행</strong></td><td>고객/공공 AI 서비스</td><td>AI 뱅커, AI 스미싱 탐지</td><td>117억 투자, MS 코파일럿 도입</td></tr>
+          <tr><td><strong>NH농협은행</strong></td><td>AX 조직 대전환</td><td>AI 추천 어시스턴트</td><td>XAI 기술, AI데이터부문 신설</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta-mid fade-in">
+      <p>어떤 은행의 AI 전략이 가장 인상적이었나요? 댓글로 알려주세요!</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== 4. 인터넷전문은행 ===== -->
+    <h2 class="section-title fade-in" id="sec-inet">인터넷전문은행의 AI -- 태생부터 다른 디지털 DNA</h2>
+
+    <h3 class="sub-title fade-in">카카오뱅크 -- 100일 만에 100만, AI 네이티브 뱅크</h3>
+
+    <p class="fade-in">카카오뱅크는 스스로를 <strong>'AI NATIVE BANK'</strong>로 정의합니다. 오프라인 점포 없이 태어난 인터넷전문은행답게, AI는 서비스의 핵심 그 자체입니다.</p>
+
+    <p class="fade-in">카카오뱅크의 <strong>대화형 AI 서비스</strong>는 출시 약 100일 만에 누적 이용자 <strong>100만 명</strong>을 돌파하는 놀라운 성과를 기록했습니다. AI 이체, AI 검색, AI 모임통장 등 다양한 기능을 통해 2,300만 고객의 일상 금융을 혁신하고 있습니다.</p>
+
+    <p class="fade-in">2025년 10월에는 AI 경영시스템 국제 인증인 <strong>ISO/IEC 42001을 국내 금융사 최초로 획득</strong>하여 AI 거버넌스 역량까지 인정받았습니다.</p>
+
+    <p class="fade-in">또한 카카오뱅크는 <strong>AI 수어 상담 서비스</strong>도 준비 중인데, 기술 혁신이 금융 접근성 향상으로 이어지는 좋은 사례가 될 것으로 기대됩니다.</p>
+
+    <h3 class="sub-title fade-in">토스뱅크와 케이뱅크 -- AI 에이전트 시대의 개막</h3>
+
+    <p class="fade-in"><strong>토스뱅크</strong>는 AWS 베드록(Bedrock)을 기반으로 생성형 AI 플랫폼을 구축하고, AI 에이전트 기반의 <strong>'차세대 금융 상담 서비스'</strong>를 선보이고 있습니다. 경영/재무 데이터 분석, 법률 검토, 코드 리뷰 등 내부 업무 효율화에도 AI를 폭넓게 활용합니다.</p>
+
+    <p class="fade-in"><strong>케이뱅크</strong>는 2025년 9월 생성형 AI 관련 <strong>혁신금융서비스 3건을 동시에 지정</strong>받았습니다. AI 앱 번역, AI 상담 어시스턴트, AI 광고심의 어시스턴트 등 다양한 분야에 생성형 AI를 적용하며 디지털 전환을 가속하고 있습니다.</p>
+
+    <hr class="divider">
+
+    <!-- ===== 5. 생활 변화 ===== -->
+    <h2 class="section-title fade-in" id="sec-life">은행 AI, 우리 생활은 어떻게 달라질까?</h2>
+
+    <!-- 이미지: AI 서비스 활용 시나리오 -->
+    <div class="img-placeholder fade-in">
+      <svg class="ph-icon" viewBox="0 0 48 48" fill="none"><rect x="12" y="4" width="24" height="40" rx="4" stroke="#94a3b8" stroke-width="2"/><rect x="18" y="10" width="12" height="8" rx="2" fill="#94a3b8" opacity=".2"/><line x1="16" y1="22" x2="32" y2="22" stroke="#94a3b8" stroke-width="1.5" opacity=".4"/><line x1="16" y1="26" x2="28" y2="26" stroke="#94a3b8" stroke-width="1.5" opacity=".3"/><circle cx="24" cy="38" r="2" fill="#94a3b8" opacity=".4"/></svg>
+      <div class="ph-title">AI 서비스 활용 시나리오 일러스트</div>
+      <div class="ph-desc">일반인이 체감할 수 있는 은행 AI 서비스 변화 (상담, 추천, 대출, 자산관리, 보안)<br>실제 게시 시 일러스트 이미지로 교체</div>
+    </div>
+
+    <h3 class="sub-title fade-in">고객이 체감하는 5가지 변화</h3>
+
+    <p class="fade-in">은행의 AI 도입이 "나와는 먼 이야기"라고 생각하셨다면, 이미 우리 생활 곳곳에 변화가 스며들고 있습니다.</p>
+
+    <div class="change-item fade-in">
+      <div class="change-num">1</div>
+      <div class="change-body">
+        <div class="change-title">24시간 AI 상담</div>
+        <div class="change-desc">은행 영업시간이 끝나도 AI 챗봇과 AI 뱅커가 상담을 이어갑니다. 신한은행의 AI 브랜치는 휴일과 야간에도 이용할 수 있고, 카카오뱅크의 대화형 AI는 언제든 금융 질문에 답합니다.</div>
+      </div>
+    </div>
+
+    <div class="change-item fade-in">
+      <div class="change-num">2</div>
+      <div class="change-body">
+        <div class="change-title">나에게 맞는 금융상품 추천</div>
+        <div class="change-desc">NH농협은행의 AI 추천 시스템은 설명 가능 AI(XAI)로 "왜 이 상품이 당신에게 적합한지"까지 알려줍니다. 단순히 추천만 하는 것이 아니라, 추천 이유를 투명하게 공개하는 것입니다.</div>
+      </div>
+    </div>
+
+    <div class="change-item fade-in">
+      <div class="change-num">3</div>
+      <div class="change-body">
+        <div class="change-title">빨라진 대출 심사</div>
+        <div class="change-desc">하나은행의 AI 여신 심사 시스템은 기업 대출 심사 업무량을 30% 줄였습니다. 서류 검토와 데이터 분석을 AI가 처리하면서, 심사 속도가 눈에 띄게 빨라지고 있습니다.</div>
+      </div>
+    </div>
+
+    <div class="change-item fade-in">
+      <div class="change-num">4</div>
+      <div class="change-body">
+        <div class="change-title">AI 자산관리 서비스 대중화</div>
+        <div class="change-desc">하나은행 '아이웰스', KB국민은행 '리브 넥스트' 등 PB(프라이빗뱅킹) 고객만 누리던 맞춤형 자산관리가 AI 덕분에 일반 고객에게도 열리고 있습니다.</div>
+      </div>
+    </div>
+
+    <div class="change-item fade-in">
+      <div class="change-num">5</div>
+      <div class="change-body">
+        <div class="change-title">보안 강화</div>
+        <div class="change-desc">우리은행의 AI 스미싱 문자 안심 서비스처럼, AI가 사기 문자를 실시간으로 탐지하여 금융 사기 피해를 예방합니다. 보이지 않는 곳에서 AI가 우리의 돈을 지키고 있는 셈입니다.</div>
+      </div>
+    </div>
+
+    <h3 class="sub-title fade-in">AI가 은행원을 대체할까? -- 일자리 전망</h3>
+
+    <p class="fade-in">은행 AI 이야기를 하면 빠지지 않는 질문이 있습니다. "은행원 일자리가 줄어드는 것 아닌가?" 한국은행의 분석에 따르면, <strong>AI 혜택을 받는 근로자는 24%</strong>, <strong>AI 대체 위험에 놓인 근로자는 27%</strong>입니다.</p>
+
+    <p class="fade-in">단순 반복적인 서류 검토, 데이터 입력 같은 업무는 AI가 대체할 가능성이 높습니다. 하지만 복잡한 금융 상담, 고객 관계 관리, 리스크 판단 등은 여전히 사람의 영역입니다. 결국 <strong>AI가 사람을 대체하는 것이 아니라, AI를 잘 활용하는 사람이 그렇지 못한 사람을 대체</strong>하는 시대가 올 것입니다. 한국은행이 신입행원에게 AI 교육을 33시간이나 편성한 것도 이런 맥락입니다.</p>
+
+    <hr class="divider">
+
+    <!-- ===== 6. 미래 전망 ===== -->
+    <h2 class="section-title fade-in" id="sec-future">금융 AI의 미래 -- 숫자로 보는 전망</h2>
+
+    <!-- 이미지: 시장 성장 그래프 -->
+    <div class="img-placeholder fade-in">
+      <svg class="ph-icon" viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height="40" rx="4" stroke="#94a3b8" stroke-width="2"/><polyline points="10,36 18,28 26,32 38,14" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/><circle cx="10" cy="36" r="2" fill="#94a3b8" opacity=".5"/><circle cx="18" cy="28" r="2" fill="#94a3b8" opacity=".5"/><circle cx="26" cy="32" r="2" fill="#94a3b8" opacity=".5"/><circle cx="38" cy="14" r="2" fill="#94a3b8" opacity=".5"/></svg>
+      <div class="ph-title">금융 AI 시장 성장 그래프</div>
+      <div class="ph-desc">2019년 3,000억 원 &rarr; 2021년 6,000억 원 &rarr; 2026년 3.2조 원 (연평균 38.2% 성장)<br>실제 게시 시 그래프 이미지로 교체</div>
+    </div>
+
+    <div class="stat-grid fade-in">
+      <div class="stat-card">
+        <div class="stat-value">3.2조 원</div>
+        <div class="stat-label">2026년 금융 AI 시장 규모</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">38.2%</div>
+        <div class="stat-label">연평균 성장률</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">15위</div>
+        <div class="stat-label">한국 AI 준비 지수<br>(165개국 중)</div>
+      </div>
+    </div>
+
+    <p class="fade-in">국내 금융 AI 시장은 폭발적으로 성장하고 있습니다. <strong>2019년 약 3,000억 원</strong>에서 <strong>2026년 약 3조 2,000억 원</strong>으로, 연평균 <strong>38.2%</strong>의 성장률을 기록하고 있습니다.</p>
+
+    <p class="fade-in">한국은행의 분석에 따르면, AI 도입이 본격화되면 한국 경제의 <strong>총요소생산성(TFP)은 1.1~3.2% 개선</strong>, <strong>GDP는 4.2~12.6% 상승</strong>할 것으로 전망됩니다. 이는 고령화와 노동공급 감소로 인한 성장 둔화를 상당 부분 상쇄할 수 있는 수준입니다.</p>
+
+    <p class="fade-in">다만 한국의 AI 준비 지수는 165개국 중 <strong>15위</strong>로, 혁신과 경제통합(3위) 부문은 우수하지만 <strong>인적자본 활용과 노동시장 정책(24위)</strong> 부문이 상대적으로 취약합니다. AI 기술 자체보다 이를 활용할 인재 양성이 더 시급한 과제인 셈입니다.</p>
+
+    <p class="fade-in">금융당국도 발맞추고 있습니다. 2026년 1분기에는 <strong>금융분야 통합 AI 가이드라인</strong>이 시행될 예정이며, 거버넌스/합법성/신뢰성/보안성 등 <strong>7대 원칙</strong>을 중심으로 AI 활용의 방향을 제시합니다. 특히 2024년 8월 발표된 <strong>망 분리 규제 완화</strong> 로드맵은 금융권 AI 도입의 최대 걸림돌을 해소하는 계기가 되었습니다.</p>
+
+    <hr class="divider">
+
+    <!-- ===== 7. 마무리 ===== -->
+    <h2 class="section-title fade-in" id="sec-end">은행의 미래는 이미 시작되었다</h2>
+
+    <!-- 핵심 요약 카드 -->
+    <div class="summary-cards fade-in">
+      <div class="s-card">
+        <div class="s-card-num">1</div>
+        <div class="s-card-text">한국은행 BOKI -- 세계 최초 중앙은행 자체 AI 플랫폼 구축</div>
+      </div>
+      <div class="s-card">
+        <div class="s-card-num">2</div>
+        <div class="s-card-text">시중은행 6곳 -- 각자의 전략으로 AI 경쟁 본격화</div>
+      </div>
+      <div class="s-card">
+        <div class="s-card-num">3</div>
+        <div class="s-card-text">카카오뱅크 -- 대화형 AI 100일 만에 100만 이용자 돌파</div>
+      </div>
+      <div class="s-card">
+        <div class="s-card-num">4</div>
+        <div class="s-card-text">금융 AI 시장 -- 2026년 3.2조 원, 연평균 38.2% 성장</div>
+      </div>
+      <div class="s-card">
+        <div class="s-card-num">5</div>
+        <div class="s-card-text">DX에서 AX로 -- AI가 은행 업무의 본질을 바꾸는 시대</div>
+      </div>
+    </div>
+
+    <p class="fade-in">한국은행의 BOKI부터 카카오뱅크의 대화형 AI까지, 2026년 한국 금융권은 <strong>AI 대전환의 한복판</strong>에 서 있습니다. 한국은행은 세계 최초 중앙은행 AI로 방향을 제시하고, 시중은행은 각자의 강점을 살려 AI 경쟁에 나서고 있으며, 인터넷전문은행은 태생적 디지털 DNA를 바탕으로 혁신을 가속하고 있습니다.</p>
+
+    <p class="fade-in">단순한 디지털 전환(DX)의 시대는 지나갔습니다. 이제는 AI가 은행 업무의 본질을 바꾸는 <strong>AX(AI Transformation)</strong>의 시대입니다.</p>
+
+    <p class="fade-in">이 변화는 은행 내부에만 머물지 않습니다. 더 빠른 대출 심사, 더 똑똑한 자산관리, 더 안전한 보안까지 -- 그 혜택은 결국 <strong>우리 모두의 금융 생활</strong>로 이어질 것입니다.</p>
+
+    <!-- 하단 CTA -->
+    <div class="cta-end fade-in">
+      <p class="cta-main">여러분이 거래하는 은행에서 AI 서비스를 경험해 본 적 있나요?<br>어떤 점이 편리했고, 아쉬운 점은 없었는지 댓글로 공유해 주세요!</p>
+      <p class="cta-sub">은행 AI 도입 현황을 한눈에 정리한 이 글이 도움이 되셨다면,<br>공감과 이웃추가 부탁드립니다.</p>
+      <button class="cta-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">공감하기</button>
+    </div>
+
+    <!-- 다음 글 예고 -->
+    <div class="next-post fade-in">
+      <div class="next-post-arrow">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="next-post-label">Next Post</div>
+        <div class="next-post-title">해외 은행(JP모건, 골드만삭스 등)의 AI 도입 사례와 한국 은행과의 비교</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== 8. FAQ ===== -->
+    <section class="fade-in" id="sec-faq">
+      <h2 class="section-title">자주 묻는 질문 (FAQ)</h2>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="q-badge">Q1</span>
+          <span>한국은행 AI 'BOKI(보키)'란 무엇인가요?</span>
+          <span class="q-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="faq-a">
+          <p>Bank Of Korea Intelligence의 약자로, 네이버 하이퍼클로바X를 기반으로 한국은행이 자체 구축한 AI 플랫폼입니다. <strong>세계 최초로 중앙은행이 구축한 AI 시스템</strong>이라는 점에서 의의가 큽니다. 보고서 검색, 규정 분석, 문서 요약, 번역, 데이터 분석 등 5대 핵심 기능을 갖추고 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="q-badge">Q2</span>
+          <span>한국은행은 왜 ChatGPT 대신 자체 AI를 만들었나요?</span>
+          <span class="q-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="faq-a">
+          <p>중앙은행의 내부 데이터는 국가 경제 핵심 정보를 담고 있어 <strong>보안이 최우선</strong>입니다. 외부 클라우드 기반 AI를 사용하면 데이터 유출 위험이 있기 때문에, 완전 폐쇄망(온프레미스)에 자체 AI를 구축하는 '소버린 AI' 방식을 택했습니다.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="q-badge">Q3</span>
+          <span>은행마다 AI 서비스가 다른가요?</span>
+          <span class="q-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="faq-a">
+          <p>네, 은행마다 AI 전략과 서비스가 다릅니다. KB국민은행은 그룹 통합 플랫폼과 250개 AI 에이전트 계획, 신한은행은 국내 최초 AI 무인점포, 하나은행은 AI 여신심사로 업무량 30% 감소, 카카오뱅크는 100일 만에 100만 이용자를 달성한 대화형 AI 등 각각의 강점이 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="q-badge">Q4</span>
+          <span>은행 AI 도입으로 일반 고객에게 어떤 변화가 생기나요?</span>
+          <span class="q-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="faq-a">
+          <p>24시간 AI 상담, 맞춤형 금융상품 추천, 빨라진 대출 심사, AI 기반 자산관리 서비스, 스미싱 탐지 등 보안 강화가 대표적입니다. 카카오뱅크의 대화형 AI, 신한은행의 AI 무인점포 등 이미 체감할 수 있는 서비스가 늘어나고 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="q-badge">Q5</span>
+          <span>AI 때문에 은행원 일자리가 줄어들까요?</span>
+          <span class="q-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="faq-a">
+          <p>한국은행 분석에 따르면 AI 혜택을 받는 근로자가 24%, AI 대체 위험에 놓인 근로자가 27%입니다. 단순 반복 업무는 AI가 대체할 수 있지만, 복잡한 상담이나 의사결정은 <strong>인간과 AI가 협업하는 방향</strong>으로 갈 것으로 전망됩니다.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="q-badge">Q6</span>
+          <span>금융 AI 시장 규모는 얼마나 되나요?</span>
+          <span class="q-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="faq-a">
+          <p>국내 금융 AI 시장은 2019년 약 3,000억 원에서 2026년 약 <strong>3조 2,000억 원</strong>으로 연평균 38.2% 성장하고 있습니다. AI 도입 시 한국 경제의 총요소생산성은 1.1~3.2% 개선, GDP는 4.2~12.6% 상승할 것으로 한국은행은 전망합니다.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="q-badge">Q7</span>
+          <span>에이전틱 AI, 소버린 AI는 무슨 뜻인가요?</span>
+          <span class="q-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="faq-a">
+          <p><strong>에이전틱 AI(Agentic AI)</strong>는 사람의 지시 없이도 스스로 판단하고 행동하는 AI를 의미하며, KB국민은행과 NH농협은행이 도입을 추진하고 있습니다. <strong>소버린 AI(Sovereign AI)</strong>는 외부 클라우드가 아닌 자체 인프라에 구축하는 독립적 AI로, 한국은행 BOKI가 대표적입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tags ===== -->
+    <div class="tags fade-in">
+      <div class="tags-label">TAGS</div>
+      <span class="tag">#한국은행AI</span>
+      <span class="tag">#은행AI도입</span>
+      <span class="tag">#BOKI</span>
+      <span class="tag">#보키</span>
+      <span class="tag">#은행인공지능</span>
+      <span class="tag">#금융AI</span>
+      <span class="tag">#KB국민은행AI</span>
+      <span class="tag">#신한은행AI</span>
+      <span class="tag">#하나은행AI</span>
+      <span class="tag">#카카오뱅크AI</span>
+      <span class="tag">#은행AI사례</span>
+      <span class="tag">#생성형AI은행</span>
+      <span class="tag">#금융AI시장</span>
+      <span class="tag">#은행디지털전환</span>
+      <span class="tag">#에이전틱AI</span>
+    </div>
+
+    <!-- ===== Meta Footer ===== -->
+    <div class="meta-footer">
+      2026.02.12 발행<br>
+      금융 AI 트렌드를 지속적으로 전해드리겠습니다. 이웃추가로 새 글 알림을 받아보세요.
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== Back to Top ===== -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 16V4M10 4l-5 5M10 4l5 5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+  // FAQ Toggle
+  function toggleFaq(btn) {
+    var item = btn.parentElement;
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(el) {
+      el.classList.remove('open');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+    }
+  }
+
+  // Back to Top
+  (function() {
+    var btn = document.getElementById('backToTop');
+    var ticking = false;
+    window.addEventListener('scroll', function() {
+      if (!ticking) {
+        window.requestAnimationFrame(function() {
+          if (window.scrollY > 400) {
+            btn.classList.add('visible');
+          } else {
+            btn.classList.remove('visible');
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+  })();
+
+  // Scroll Fade-in
+  (function() {
+    var targets = document.querySelectorAll('.fade-in');
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      targets.forEach(function(t) { observer.observe(t); });
+    } else {
+      targets.forEach(function(t) { t.classList.add('visible'); });
+    }
+  })();
+</script>
+
+</body>
+</html>
